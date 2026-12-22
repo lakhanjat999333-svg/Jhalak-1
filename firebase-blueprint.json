@@ -1,0 +1,298 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private owner-scoped Jhalak creator profile stored without sensitive contact PII.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID matching the document ID."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name (1 to 60 characters)."
+        },
+        "handle": {
+          "type": "string",
+          "description": "User handle starting with @ (2 to 40 characters)."
+        },
+        "bio": {
+          "type": "string",
+          "description": "Short creator biography (0 to 300 characters)."
+        },
+        "photoUrl": {
+          "type": "string",
+          "description": "Optional profile photo URL (max 500 characters)."
+        },
+        "followersCount": {
+          "type": "integer",
+          "description": "Non-negative follower count."
+        },
+        "followingBaseCount": {
+          "type": "integer",
+          "description": "Non-negative baseline following count."
+        },
+        "baseLikesReceived": {
+          "type": "integer",
+          "description": "Non-negative baseline likes received count."
+        },
+        "postsCount": {
+          "type": "integer",
+          "description": "Optional denormalized count of user-created cloud posts (updated atomically with userPosts)."
+        },
+        "birthYear": {
+          "type": "integer",
+          "description": "Optional verified birth year (must indicate age 13+)."
+        },
+        "ageVerified": {
+          "type": "boolean",
+          "description": "Optional flag indicating one-time 13+ age verification completed at sign-up."
+        },
+        "ageVerifiedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Optional timestamp when age verification was completed via FieldValue.serverTimestamp()."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Immutable creation timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "handle",
+        "bio",
+        "followersCount",
+        "followingBaseCount",
+        "baseLikesReceived",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserPost": {
+      "title": "UserPost",
+      "description": "User-authored short video post metadata synced per account.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase UID."
+        },
+        "localPostId": {
+          "type": "integer",
+          "description": "Local Room row ID mapping for fast in-app sync."
+        },
+        "creatorName": {
+          "type": "string",
+          "description": "Author display name (1 to 60 characters)."
+        },
+        "creatorHandle": {
+          "type": "string",
+          "description": "Author handle (2 to 40 characters)."
+        },
+        "caption": {
+          "type": "string",
+          "description": "Video caption text (1 to 500 characters)."
+        },
+        "hashtags": {
+          "type": "string",
+          "description": "Space-separated hashtags (0 to 200 characters)."
+        },
+        "category": {
+          "type": "string",
+          "description": "Content category label (1 to 40 characters)."
+        },
+        "soundTitle": {
+          "type": "string",
+          "description": "Background audio title (1 to 100 characters)."
+        },
+        "artworkKey": {
+          "type": "string",
+          "description": "Studio backdrop key or uri (1 to 40 characters)."
+        },
+        "mediaUri": {
+          "type": "string",
+          "description": "Optional local photo-picker media URI reference (max 500 characters)."
+        },
+        "videoUri": {
+          "type": "boolean",
+          "description": "Whether mediaUri points to a video clip."
+        },
+        "durationSeconds": {
+          "type": "integer",
+          "description": "Clip duration in seconds (1 to 600)."
+        },
+        "likesCount": {
+          "type": "integer",
+          "description": "Non-negative likes count."
+        },
+        "commentsCount": {
+          "type": "integer",
+          "description": "Non-negative comments count."
+        },
+        "bookmarksCount": {
+          "type": "integer",
+          "description": "Non-negative bookmarks count."
+        },
+        "sharesCount": {
+          "type": "integer",
+          "description": "Non-negative shares count."
+        },
+        "viewsCount": {
+          "type": "integer",
+          "description": "Non-negative views count."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Immutable creation timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "localPostId",
+        "creatorName",
+        "creatorHandle",
+        "caption",
+        "hashtags",
+        "category",
+        "soundTitle",
+        "artworkKey",
+        "durationSeconds",
+        "likesCount",
+        "commentsCount",
+        "bookmarksCount",
+        "sharesCount",
+        "viewsCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "BlockedUser": {
+      "title": "BlockedUser",
+      "description": "Creator blocked by the user to hide their videos from Home and Discover.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase UID."
+        },
+        "creatorHandle": {
+          "type": "string",
+          "description": "Blocked creator handle (2 to 40 characters)."
+        },
+        "creatorName": {
+          "type": "string",
+          "description": "Blocked creator display name (1 to 60 characters)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Immutable block timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "creatorHandle",
+        "creatorName",
+        "createdAt"
+      ]
+    },
+    "ContentReport": {
+      "title": "ContentReport",
+      "description": "Moderation report filed by an authenticated user for a video or creator.",
+      "type": "object",
+      "properties": {
+        "reporterId": {
+          "type": "string",
+          "description": "Authenticated reporter Firebase UID."
+        },
+        "targetType": {
+          "type": "string",
+          "enum": ["video", "creator"],
+          "description": "Type of reported target."
+        },
+        "targetPostId": {
+          "type": "integer",
+          "description": "Optional local/catalog post ID."
+        },
+        "targetHandle": {
+          "type": "string",
+          "description": "Handle of the reported creator (1 to 60 characters)."
+        },
+        "targetCaption": {
+          "type": "string",
+          "description": "Snapshot of the reported caption (0 to 400 characters)."
+        },
+        "reason": {
+          "type": "string",
+          "enum": ["spam", "harassment", "inappropriate", "copyright", "other"],
+          "description": "Selected moderation reason."
+        },
+        "details": {
+          "type": "string",
+          "description": "Optional reporter note (0 to 500 characters)."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending"],
+          "description": "Initial report moderation status."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Immutable report timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "reporterId",
+        "targetType",
+        "targetHandle",
+        "targetCaption",
+        "reason",
+        "details",
+        "status",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Owner-scoped user profile document."
+    },
+    "/users/{userId}/userPosts/{postId}": {
+      "schema": {
+        "$ref": "#/entities/UserPost"
+      },
+      "description": "Owner-scoped user-created short video metadata."
+    },
+    "/users/{userId}/blockedUsers/{blockedId}": {
+      "schema": {
+        "$ref": "#/entities/BlockedUser"
+      },
+      "description": "Owner-scoped list of blocked creator handles."
+    },
+    "/reports/{reportId}": {
+      "schema": {
+        "$ref": "#/entities/ContentReport"
+      },
+      "description": "User-submitted moderation reports scoped strictly to the reporter."
+    }
+  }
+}

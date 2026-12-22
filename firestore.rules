@@ -1,0 +1,234 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidTimestamp(ts) {
+      return ts is timestamp && ts <= request.time;
+    }
+
+    function isBoundedCount(val) {
+      return val is int && val >= 0 && val <= 1000000000;
+    }
+
+    function isValidHandle(handle) {
+      return handle is string && handle.size() >= 2 && handle.size() <= 40 && handle.matches('^@.+');
+    }
+
+    function isBoundedListQuery() {
+      return request.query.limit is int && request.query.limit >= 1 && request.query.limit <= 100;
+    }
+
+    function isValidBirthYear(year) {
+      return year is int && year >= 1900 && year <= request.time.year() - 13;
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 60 &&
+             isValidHandle(data.handle) &&
+             data.bio is string && data.bio.size() <= 300 &&
+             (!('photoUrl' in data) || data.photoUrl == null || (data.photoUrl is string && data.photoUrl.size() <= 500)) &&
+             isBoundedCount(data.followersCount) &&
+             isBoundedCount(data.followingBaseCount) &&
+             isBoundedCount(data.baseLikesReceived) &&
+             (!('postsCount' in data) || isBoundedCount(data.postsCount)) &&
+             (!('birthYear' in data) || isValidBirthYear(data.birthYear)) &&
+             (!('ageVerified' in data) || data.ageVerified is bool) &&
+             (!('ageVerifiedAt' in data) || data.ageVerifiedAt == null || isValidTimestamp(data.ageVerifiedAt)) &&
+             (!('ageVerified' in data) || data.ageVerified != true || ('birthYear' in data && isValidBirthYear(data.birthYear))) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidUserPost(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             data.localPostId is int && data.localPostId >= 0 &&
+             data.creatorName is string && data.creatorName.size() >= 1 && data.creatorName.size() <= 60 &&
+             isValidHandle(data.creatorHandle) &&
+             data.caption is string && data.caption.size() >= 1 && data.caption.size() <= 500 &&
+             data.hashtags is string && data.hashtags.size() <= 200 &&
+             data.category is string && data.category.size() >= 1 && data.category.size() <= 40 &&
+             data.soundTitle is string && data.soundTitle.size() >= 1 && data.soundTitle.size() <= 100 &&
+             data.artworkKey is string && data.artworkKey.size() >= 1 && data.artworkKey.size() <= 40 &&
+             (!('mediaUri' in data) || data.mediaUri == null || (data.mediaUri is string && data.mediaUri.size() <= 500)) &&
+             (!('videoUri' in data) || data.videoUri == null || data.videoUri is bool) &&
+             data.durationSeconds is int && data.durationSeconds >= 1 && data.durationSeconds <= 600 &&
+             isBoundedCount(data.likesCount) &&
+             isBoundedCount(data.commentsCount) &&
+             isBoundedCount(data.bookmarksCount) &&
+             isBoundedCount(data.sharesCount) &&
+             isBoundedCount(data.viewsCount) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidBlockedUser(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             isValidHandle(data.creatorHandle) &&
+             data.creatorName is string && data.creatorName.size() >= 1 && data.creatorName.size() <= 60 &&
+             isValidTimestamp(data.createdAt);
+    }
+
+    function isValidReport(data) {
+      return data.reporterId is string && data.reporterId == request.auth.uid &&
+             data.targetType in ['video', 'creator'] &&
+             (!('targetPostId' in data) || data.targetPostId == null || (data.targetPostId is int && data.targetPostId >= 0)) &&
+             data.targetHandle is string && data.targetHandle.size() >= 1 && data.targetHandle.size() <= 60 &&
+             data.targetCaption is string && data.targetCaption.size() <= 400 &&
+             data.reason in ['spam', 'harassment', 'inappropriate', 'copyright', 'other'] &&
+             data.details is string && data.details.size() <= 500 &&
+             data.status == 'pending' &&
+             isValidTimestamp(data.createdAt);
+    }
+
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+
+      allow create: if isValidId(userId) &&
+                       isOwner(userId) &&
+                       incoming().keys().hasAll([
+                         'userId', 'displayName', 'handle', 'bio',
+                         'followersCount', 'followingBaseCount', 'baseLikesReceived',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'displayName', 'handle', 'bio', 'photoUrl',
+                         'followersCount', 'followingBaseCount', 'baseLikesReceived',
+                         'postsCount', 'birthYear', 'ageVerified', 'ageVerifiedAt',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidUserProfile(incoming(), userId);
+
+      allow update: if isSignedIn() &&
+                       isValidId(userId) &&
+                       isOwner(userId) &&
+                       isValidUserProfile(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       (!('ageVerified' in existing()) || existing().ageVerified != true || (
+                         incoming().ageVerified == true &&
+                         (!('birthYear' in existing()) || incoming().birthYear == existing().birthYear) &&
+                         (!('ageVerifiedAt' in existing()) || incoming().ageVerifiedAt == existing().ageVerifiedAt)
+                       )) &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'displayName', 'handle', 'bio', 'photoUrl',
+                         'followersCount', 'followingBaseCount', 'baseLikesReceived',
+                         'postsCount', 'birthYear', 'ageVerified', 'ageVerifiedAt',
+                         'updatedAt'
+                       ]);
+
+      allow delete: if isValidId(userId) && isOwner(userId);
+
+      match /userPosts/{postId} {
+        allow get: if isValidId(userId) && isValidId(postId) && isOwner(userId);
+        allow list: if isValidId(userId) && isOwner(userId) && isBoundedListQuery();
+
+        allow create: if isValidId(userId) &&
+                         isValidId(postId) &&
+                         isOwner(userId) &&
+                         incoming().keys().hasAll([
+                           'userId', 'localPostId', 'creatorName', 'creatorHandle',
+                           'caption', 'hashtags', 'category', 'soundTitle', 'artworkKey',
+                           'durationSeconds', 'likesCount', 'commentsCount',
+                           'bookmarksCount', 'sharesCount', 'viewsCount',
+                           'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'localPostId', 'creatorName', 'creatorHandle',
+                           'caption', 'hashtags', 'category', 'soundTitle', 'artworkKey',
+                           'mediaUri', 'videoUri', 'durationSeconds',
+                           'likesCount', 'commentsCount', 'bookmarksCount',
+                           'sharesCount', 'viewsCount', 'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidUserPost(incoming(), userId);
+
+        allow update: if isSignedIn() &&
+                         isValidId(userId) &&
+                         isValidId(postId) &&
+                         isOwner(userId) &&
+                         isValidUserPost(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().localPostId == existing().localPostId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'creatorName', 'creatorHandle', 'caption', 'hashtags',
+                           'category', 'soundTitle', 'artworkKey', 'mediaUri', 'videoUri',
+                           'likesCount', 'commentsCount', 'bookmarksCount',
+                           'sharesCount', 'viewsCount', 'updatedAt'
+                         ]);
+
+        allow delete: if isValidId(userId) && isValidId(postId) && isOwner(userId);
+      }
+
+      match /blockedUsers/{blockedId} {
+        allow get: if isValidId(userId) && isValidId(blockedId) && isOwner(userId);
+        allow list: if isValidId(userId) && isOwner(userId) && isBoundedListQuery();
+
+        allow create: if isValidId(userId) &&
+                         isValidId(blockedId) &&
+                         isOwner(userId) &&
+                         incoming().keys().hasAll(['userId', 'creatorHandle', 'creatorName', 'createdAt']) &&
+                         incoming().keys().hasOnly(['userId', 'creatorHandle', 'creatorName', 'createdAt']) &&
+                         isValidBlockedUser(incoming(), userId);
+
+        // Block records are immutable (create or delete only)
+        allow update: if false;
+
+        allow delete: if isValidId(userId) && isValidId(blockedId) && isOwner(userId);
+      }
+    }
+
+    match /reports/{reportId} {
+      allow get: if isSignedIn() &&
+                    isValidId(reportId) &&
+                    existing().reporterId == request.auth.uid;
+      allow list: if isSignedIn() &&
+                     existing().reporterId == request.auth.uid &&
+                     isBoundedListQuery();
+
+      allow create: if isSignedIn() &&
+                       isValidId(reportId) &&
+                       incoming().keys().hasAll([
+                         'reporterId', 'targetType', 'targetHandle',
+                         'targetCaption', 'reason', 'details', 'status', 'createdAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'reporterId', 'targetType', 'targetPostId', 'targetHandle',
+                         'targetCaption', 'reason', 'details', 'status', 'createdAt'
+                       ]) &&
+                       isValidReport(incoming());
+
+      allow update: if false;
+
+      allow delete: if isSignedIn() &&
+                       isValidId(reportId) &&
+                       existing().reporterId == request.auth.uid;
+    }
+  }
+}

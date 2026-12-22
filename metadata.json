@@ -1,0 +1,6 @@
+{
+  "name": "Jhalak",
+  "description": "शॉर्ट वीडियो बनाने, देखने, लाइक, कमेंट और खोजने के लिए आधुनिक TikTok जैसा हिंदी ऐप।",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

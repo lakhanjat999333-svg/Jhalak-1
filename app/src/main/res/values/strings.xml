@@ -1,0 +1,165 @@
+<resources>
+    <string name="app_name">Jhalak</string>
+
+    <!-- Language -->
+    <string name="lang_switch_cd">Switch language</string>
+    <string name="lang_hindi">हि</string>
+    <string name="lang_english">EN</string>
+    <string name="lang_switched">Language switched to English</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_discover">Discover</string>
+    <string name="nav_create">Create</string>
+    <string name="nav_inbox">Inbox</string>
+    <string name="nav_profile">Profile</string>
+
+    <!-- Feed Tabs & Controls -->
+    <string name="tab_following">Following</string>
+    <string name="tab_for_you">For You</string>
+    <string name="action_follow">Follow</string>
+    <string name="action_following">Following</string>
+    <string name="action_like">Like</string>
+    <string name="action_comment">Comment</string>
+    <string name="action_bookmark">Save</string>
+    <string name="action_share">Share</string>
+    <string name="action_mute">Mute audio</string>
+    <string name="action_unmute">Unmute audio</string>
+    <string name="action_auto_next_on">Auto-next on</string>
+    <string name="action_auto_next_off">Auto-next off</string>
+    <string name="action_pause">Pause</string>
+    <string name="action_play">Play</string>
+    <string name="empty_following_title">Not following anyone yet</string>
+    <string name="empty_following_subtitle">Follow creators you like to see their latest short videos here.</string>
+    <string name="action_explore_for_you">Explore For You</string>
+
+    <!-- Comments Sheet -->
+    <string name="comments_title">%1$d Comments</string>
+    <string name="comments_empty">Be the first to comment and start the conversation!</string>
+    <string name="comment_hint">Write a nice comment…</string>
+    <string name="comment_send">Send</string>
+    <string name="comment_delete">Delete</string>
+
+    <!-- Discover Screen -->
+    <string name="discover_search_hint">Search creators, hashtags, or videos</string>
+    <string name="discover_recent_searches">Recent searches</string>
+    <string name="discover_clear_all">Clear</string>
+    <string name="discover_trending_now">Trending now</string>
+    <string name="discover_all">All</string>
+    <string name="discover_no_results">No videos found</string>
+    <string name="discover_no_results_hint">Try searching with a different keyword or hashtag.</string>
+    <string name="discover_views_count">%1$s views</string>
+
+    <!-- Create Screen -->
+    <string name="create_title">Create new Jhalak</string>
+    <string name="create_pick_media">Pick video or photo from gallery</string>
+    <string name="create_pick_media_subtitle">Upload any reel or photo from your phone</string>
+    <string name="create_media_selected">Media selected — tap to change</string>
+    <string name="create_studio_backdrop">Or choose a studio backdrop</string>
+    <string name="create_caption_label">Caption and hashtags</string>
+    <string name="create_caption_hint">Write about your clip… #Trending</string>
+    <string name="create_category_label">Category</string>
+    <string name="create_sound_label">Background music</string>
+    <string name="create_publish">Publish</string>
+    <string name="create_reset">Reset</string>
+    <string name="create_error_empty_caption">Please write a short caption before publishing.</string>
+    <string name="create_success">Your new clip is live on the feed!</string>
+    <string name="create_preview_caption">Your caption will appear here…</string>
+    <string name="create_preview_name">Preview</string>
+
+    <!-- Inbox Screen -->
+    <string name="inbox_title">Inbox</string>
+    <string name="inbox_mark_all_read">Mark all read</string>
+    <string name="inbox_filter_all">All</string>
+    <string name="inbox_filter_likes">Likes</string>
+    <string name="inbox_filter_comments">Comments</string>
+    <string name="inbox_filter_follows">Followers</string>
+    <string name="inbox_empty">No activity yet</string>
+    <string name="inbox_empty_hint">When someone likes or comments on your videos, it will show up here.</string>
+
+    <!-- Profile Screen -->
+    <string name="profile_edit">Edit profile</string>
+    <string name="profile_share">Share</string>
+    <string name="profile_stat_following">Following</string>
+    <string name="profile_stat_followers">Followers</string>
+    <string name="profile_stat_likes">Likes</string>
+    <string name="profile_tab_posts">Videos</string>
+    <string name="profile_tab_saved">Saved</string>
+    <string name="profile_tab_liked">Liked</string>
+    <string name="profile_empty_posts">You haven\'t created any clips yet</string>
+    <string name="profile_empty_saved">Saved videos will appear here</string>
+    <string name="profile_empty_liked">Liked videos will appear here</string>
+    <string name="profile_edit_name">Name</string>
+    <string name="profile_edit_handle">Username</string>
+    <string name="profile_edit_bio">Bio</string>
+    <string name="profile_save_changes">Save</string>
+    <string name="profile_cancel">Cancel</string>
+    <string name="profile_updated">Profile updated!</string>
+    <string name="post_deleted">Video deleted</string>
+    <string name="delete_confirm_title">Delete video?</string>
+    <string name="delete_confirm_body">Are you sure you want to remove this clip from your profile?</string>
+    <string name="back">Go back</string>
+    <string name="share_chooser_title">Share Jhalak</string>
+    <string name="share_message">Check out this awesome clip by %1$s:\n%2$s\n\n#Jhalak #ShortVideo</string>
+    <string name="profile_share_message">Follow me on Jhalak: %1$s (%2$s)</string>
+
+    <!-- Google Sign-In -->
+    <string name="auth_tagline">Short videos, instant joy, Hindi &amp; English</string>
+    <string name="auth_subtitle">No OTP or 2-step verification — just Google sign-in and a one-time age check (13+).</string>
+    <string name="auth_sign_in_google">Sign in with Google</string>
+    <string name="auth_privacy_note">Secure sign-in powered by Google. We never post without your permission.</string>
+    <string name="auth_error_no_activity">Unable to launch Google Sign-In right now.</string>
+    <string name="auth_error_missing_config">Google Sign-In configuration is missing.</string>
+    <string name="auth_error_unexpected_cred">Unexpected sign-in credential received.</string>
+    <string name="auth_error_generic">Could not sign in with Google. Please try again.</string>
+
+    <!-- Age Verification -->
+    <string name="age_verify_title">Verify your age</string>
+    <string name="age_verify_subtitle">Enter your date of birth to finish setting up your Jhalak account. No OTP or 2-step verification required.</string>
+    <string name="age_verify_day">Day</string>
+    <string name="age_verify_month">Month</string>
+    <string name="age_verify_year">Year</string>
+    <string name="age_verify_continue">Continue</string>
+    <string name="age_verify_sign_out">Sign out</string>
+    <string name="age_verify_error_incomplete">Please select a valid day, month, and year of birth.</string>
+    <string name="age_verify_error_underage">You must be at least 13 years old to use Jhalak.</string>
+    <string name="age_verify_error_failed">Could not save age verification. Please try again.</string>
+    <string name="age_verify_privacy_note">Only your birth year is saved for one-time age verification and is never shown publicly.</string>
+
+    <!-- Moderation: Report & Block -->
+    <string name="action_more">More options</string>
+    <string name="mod_sheet_title">Video &amp; creator options</string>
+    <string name="mod_report_video">Report this video</string>
+    <string name="mod_block_creator">Block %1$s</string>
+    <string name="mod_block_subtitle">Hide all videos from this creator in your feed</string>
+    <string name="mod_report_title">Why are you reporting this?</string>
+    <string name="mod_report_details_hint">Optional details for review…</string>
+    <string name="mod_report_submit">Submit report</string>
+    <string name="mod_report_also_block">Also block %1$s</string>
+    <string name="mod_report_submitted">Report submitted. Thank you for keeping Jhalak safe!</string>
+    <string name="mod_report_and_block_success">Reported and blocked %1$s</string>
+    <string name="mod_report_failed">Could not submit report. Please try again.</string>
+    <string name="mod_block_success">%1$s has been blocked</string>
+    <string name="mod_unblock_success">%1$s unblocked</string>
+    <string name="mod_reason_spam">Spam or misleading</string>
+    <string name="mod_reason_harassment">Harassment or hate speech</string>
+    <string name="mod_reason_inappropriate">Inappropriate or unsafe content</string>
+    <string name="mod_reason_copyright">Copyright violation</string>
+    <string name="mod_reason_other">Something else</string>
+
+    <!-- Account & Safety Settings -->
+    <string name="account_settings_cd">Account and safety settings</string>
+    <string name="account_settings_title">Account &amp; Safety</string>
+    <string name="account_signed_in_as">Signed in with Google</string>
+    <string name="account_age_verified">Age verified (13+)</string>
+    <string name="account_blocked_creators">Blocked creators (%1$d)</string>
+    <string name="account_blocked_empty">No blocked creators right now.</string>
+    <string name="account_unblock">Unblock</string>
+    <string name="account_sign_out">Sign out</string>
+    <string name="account_delete">Delete account &amp; data</string>
+    <string name="account_delete_title">Delete your Jhalak account?</string>
+    <string name="account_delete_body">This permanently removes your cloud profile, synced videos, blocked list, reports, and local data. This action cannot be undone.</string>
+    <string name="account_delete_confirm">Delete permanently</string>
+    <string name="account_delete_reauth">For security, please sign out and sign in again before deleting your account.</string>
+    <string name="account_delete_failed">Could not delete account. Please try again.</string>
+</resources>
